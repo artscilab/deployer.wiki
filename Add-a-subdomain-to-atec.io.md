@@ -24,3 +24,22 @@ If you run an `ls` here, you'll see folders for all the sites that we have.
 Create a new folder for your subdomain using `mkdir`. By default, the new folder will belong to the same group as your username (you can verify this with `ls -al` and in the third and fourth columns, you'll see your username. You want to change the group of the folder to `www-data` so that users in those group can access it. Such a user is the `git` user which has the authorization necessary for running our deploys. 
 
 Change the group of your new folder to `www-data` by running `chgrp www-data <folder name>`. Create another folder inside that called `html` and change it's group to `www-data` as well. That folder is the actual webroot, and is where the static or php website should be served from. This is by lab convention.  
+
+# Step 3
+The next thing to do is set up the nginx configuration. We have the configuration on github, at [artscilab/nginx-config](https://github.com/artscilab/nginx-config). 
+
+To set up a config file for the new site, follow these steps:
+1. SSH into the server.
+2. The nginx config as found at that repo is at `/etc/nginx/`. `cd` there.
+3. `cd` into `sites-available/`. This is where you can make new configurations without enabling them yet. (There will later be a symbolic link to a file here from `sites-enabled/` that will enable it)
+4. The easiest way to set up a new subdomain config is to copy over one that already exists and change a few things. To set up something like a node.js app, we can use a copy of either `artscilab.atec.io.conf` or `ablb.atec.io.conf` since both of those are node.js reverse-proxies. For this example, I'll use `ablb.atec.io.conf`.
+> A reverse proxy refers to setting up an app as a process running a port, routing traffic from the source to the app, and routing the response back to the client. Read more about it [here](https://www.keycdn.com/support/nginx-reverse-proxy). 
+5. Copy `ablb.atec.io.conf` to your new `subdomain.atec.io.conf`. Go inside it and change every occurrence of "ablb" to your new subdomain. 
+6. You can see that in this file, the server block contains a couple of `location` blocks which specify specific specific routes that need to handled. The first one, `location /.well-known` points to the ".well-known" folder inside the webroot. This is a special directory that you'll need for the SSL process. Make sure it's pointing to the right webroot. 
+7. The second one, `location /` lets all requests go to the app you want to run. Inside the block, change `http://localhost:8001` to the port your app is running on. Choose a port for your app that isn't taken. Currently you'll have to look through all the configs to find one, but that will change soon. For now, there's a lot of numbers out there. 
+8. The last block, `location ~ /\.ht` block all requests to anything starting with `ht` or `.ht`.
+9. The rest of the server block is pretty self explanatory, just make sure your subdomain is in all the right places instead of the subdomain of the file you copied from. 
+10. Because of the next step, wait to change the `ablb.atec.io` in the two lines beginning with `ssl_certificate` and `ssl_certificate_key`. They won't be valid, but the existence of them will let us generate new keys and then we can come back and put in the right path. 
+
+# Step 4
+The last step is the SSL certificates for the new subdomain.
