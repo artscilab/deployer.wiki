@@ -6,6 +6,7 @@ This guide aims to help you add a subdomain to atec.io. It involves messing with
 The first step will be to add the name of the desired subdomain as an A-Record on DigitalOcean. 
 
 Follow the following steps:
+
 1. Login to DigitalOcean. You'll need to be added onto the ArtSciLab account. 
 2. Use the profile picture button on the top right to switch to the ArtSciLab account.
 3. Click on `Networking` on the left-hand sidebar. 
