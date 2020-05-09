@@ -1,5 +1,3 @@
-# Adding a subdomain to atec.io
-
 This guide aims to help you add a subdomain to atec.io. It involves messing with configuration files on our server, so you'll need ssh access to it. You'll also need access to the lab's DigitalOcean team. Don't attempt this without reading through the guides linked at the bottom of this, and make sure you know what you are doing terminal-wise.
 
 ## Step 1
